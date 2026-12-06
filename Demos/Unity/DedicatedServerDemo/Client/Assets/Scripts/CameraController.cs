@@ -1,11 +1,7 @@
-﻿
-// This file is provided under The MIT License as part of RiptideNetworking.
-// Copyright (c) 2021 Tom Weiland
-// For additional information please see the included LICENSE.md file or view it on GitHub: https://github.com/tom-weiland/RiptideNetworking/blob/main/LICENSE.md
+﻿using UnityEngine;
+using UnityEngine.InputSystem;
 
-using UnityEngine;
-
-namespace RiptideDemos.RudpTransport.Unity.ExampleClient
+namespace Riptide.Demos.DedicatedClient
 {
     public class CameraController : MonoBehaviour
     {
@@ -24,7 +20,7 @@ namespace RiptideDemos.RudpTransport.Unity.ExampleClient
 
         private void Update()
         {
-            if (Input.GetKeyDown(KeyCode.Escape))
+            if (Keyboard.current.escapeKey.wasPressedThisFrame)
                 ToggleCursorMode();
 
             if (Cursor.lockState == CursorLockMode.Locked)
@@ -35,11 +31,9 @@ namespace RiptideDemos.RudpTransport.Unity.ExampleClient
 
         private void Look()
         {
-            float mouseVertical = -Input.GetAxis("Mouse Y");
-            float mouseHorizontal = Input.GetAxis("Mouse X");
-
-            verticalRotation += mouseVertical * sensitivity * Time.deltaTime;
-            horizontalRotation += mouseHorizontal * sensitivity * Time.deltaTime;
+            Vector2 lookRotationDelta = Mouse.current.delta.value * sensitivity;
+            verticalRotation -= lookRotationDelta.y * sensitivity;
+            horizontalRotation += lookRotationDelta.x * sensitivity;
 
             verticalRotation = Mathf.Clamp(verticalRotation, -clampAngle, clampAngle);
 

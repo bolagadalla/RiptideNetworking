@@ -1,12 +1,7 @@
-﻿
-// This file is provided under The MIT License as part of RiptideNetworking.
-// Copyright (c) 2021 Tom Weiland
-// For additional information please see the included LICENSE.md file or view it on GitHub: https://github.com/tom-weiland/RiptideNetworking/blob/main/LICENSE.md
+﻿using UnityEngine;
+using UnityEngine.InputSystem;
 
-using RiptideNetworking;
-using UnityEngine;
-
-namespace RiptideDemos.RudpTransport.Unity.ExampleClient
+namespace Riptide.Demos.DedicatedClient
 {
     public class PlayerController : MonoBehaviour
     {
@@ -21,19 +16,19 @@ namespace RiptideDemos.RudpTransport.Unity.ExampleClient
         private void Update()
         {
             // Sample inputs every frame and store them until they're sent. This ensures no inputs are missed because they happened between FixedUpdate calls
-            if (Input.GetKey(KeyCode.W))
+            if (Keyboard.current.wKey.isPressed)
                 inputs[0] = true;
 
-            if (Input.GetKey(KeyCode.S))
+            if (Keyboard.current.sKey.isPressed)
                 inputs[1] = true;
 
-            if (Input.GetKey(KeyCode.A))
+            if (Keyboard.current.aKey.isPressed)
                 inputs[2] = true;
 
-            if (Input.GetKey(KeyCode.D))
+            if (Keyboard.current.dKey.isPressed)
                 inputs[3] = true;
 
-            if (Input.GetKey(KeyCode.Space))
+            if (Keyboard.current.spaceKey.isPressed)
                 inputs[4] = true;
         }
 
@@ -49,9 +44,9 @@ namespace RiptideDemos.RudpTransport.Unity.ExampleClient
         #region Messages
         private void SendInput()
         {
-            Message message = Message.Create(MessageSendMode.unreliable, ClientToServerId.playerInput);
-            message.Add(inputs, false);
-            message.Add(camTransform.forward);
+            Message message = Message.Create(MessageSendMode.Unreliable, ClientToServerId.PlayerInput);
+            message.AddBools(inputs, false);
+            message.AddVector3(camTransform.forward);
             NetworkManager.Singleton.Client.Send(message);
         }
         #endregion
